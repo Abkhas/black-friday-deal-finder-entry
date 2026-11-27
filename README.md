@@ -31,6 +31,26 @@ source. Nothing is invented: no product, store, price or link appears that no so
 Store links go to the store's own search for the exact product name (product-level URLs
 were not harvested in this build session) — the link lands on the store, on the product.
 
+## How the deals were checked
+
+Every one of the 18 deals was checked on **Friday 27 Nov 2026** against a named source
+that shows the store and both prices. The discount on each card is computed in code
+(`app/deals.js` + `app/app.js`) from the sale price and the usual price — the percentage
+is never typed in by hand, so a wrong verdict cannot come from a typo in the math.
+
+The verdict on each card is the honest signal, not marketing:
+
+- **TRUE LOW** — the sale price is the lowest the source has shown for this product
+  (e.g. a record-low or all-time-low call in the roundup).
+- **STRONG DEAL** — a real cut, roughly 25% or more off the usual price, on a product
+  the source flags as a standout.
+- **ROUTINE SALE** — a genuine discount, but small or a price the product has hit
+  before; worth buying only if you were buying it anyway.
+
+A deal keeps its verdict only while its two prices stand: if the store's sale price
+moves, the discount and the verdict move with it, because both are derived from the
+prices, not stored separately.
+
 ## Run it
 
 ```sh
